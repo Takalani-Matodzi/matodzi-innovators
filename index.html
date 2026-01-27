@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCTYPE html> 
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -38,7 +38,8 @@
             margin: auto;
         }
 
-        .services-section h3 {
+        .services-section h3,
+        .projects-section h3 {
             text-align: center;
             margin-bottom: 40px;
             font-size: 1.8rem;
@@ -67,6 +68,12 @@
             font-size: 2rem;
             margin-bottom: 15px;
             color: #38bdf8;
+        }
+
+        .projects-section img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 15px;
         }
 
         footer {
@@ -100,7 +107,6 @@
     <p>Digital Solutions for Modern Businesses</p>
 </header>
 
-
 <section class="services-section">
     <h3><i class="fas fa-laptop-code"></i> Our Services</h3>
 
@@ -127,6 +133,32 @@
             <div class="service-icon"><i class="fas fa-sync-alt"></i></div>
             <h4>Cross-Platform Apps</h4>
             <p>Single codebase applications that work everywhere.</p>
+        </div>
+    </div>
+</section>
+
+<section class="projects-section">
+    <h3><i class="fas fa-folder-open"></i> Projects</h3>
+    <div class="services-grid">
+        <div class="service-item">
+            <img src="images/cliff.png" alt="Mr Cliff Tours Screenshot">
+            <h4>Mr Cliff Tours</h4>
+            <p>Full-stack web application using PHP, HTML, CSS, and JavaScript.</p>
+            <p>🌐 <a href="https://mrclifftours.co.za" target="_blank">Live Site</a></p>
+        </div>
+
+        <div class="service-item">
+            <img src="images/wsu.png" alt="WSU Sports Screenshot">
+            <h4>WSU Sports</h4>
+            <p>Web application prototype demonstrating frontend skills with HTML, CSS, and JavaScript.</p>
+            <p>🌐 <a href="https://wsu-sports.netlify.app" target="_blank">Live Prototype</a></p>
+        </div>
+
+        <div class="service-item">
+            <img src="images/tshakhuma.png" alt="WinForms Community Platform Screenshot">
+            <h4>WinForms Community Platform</h4>
+            <p>Desktop prototype with community updates, marketplace, job board, and AI chatbot.</p>
+            <p>💻 Source code available on GitHub</p>
         </div>
     </div>
 </section>
@@ -171,7 +203,6 @@
 
     </p>
 </section>
-
 
 <footer>
     © 2026 Matodzi Innovators | Built by Takalani Matodzi
