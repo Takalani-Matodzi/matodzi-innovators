@@ -87,6 +87,214 @@
             color: #38bdf8;
             text-decoration: none;
         }
+
+        /* ---- Profile section ---- */
+        .profile-section h3 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.8rem;
+        }
+
+        .profile-card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 35px;
+            background: #020617;
+            border-radius: 12px;
+            padding: 35px;
+        }
+
+        .profile-photo {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #38bdf8;
+            flex-shrink: 0;
+        }
+
+        .profile-info {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .profile-info h4 {
+            margin: 0 0 5px 0;
+            font-size: 1.4rem;
+        }
+
+        .profile-info .profile-role {
+            color: #38bdf8;
+            margin: 0 0 15px 0;
+            font-weight: bold;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .skill-pill {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .skill-pill i {
+            color: #38bdf8;
+            margin-right: 6px;
+        }
+
+        /* ---- AI chatbot widget ---- */
+        #chat-toggle {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #38bdf8;
+            color: #020617;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+            z-index: 1000;
+            transition: transform 0.2s;
+        }
+
+        #chat-toggle:hover {
+            transform: scale(1.08);
+        }
+
+        #chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 25px;
+            width: 320px;
+            max-width: 90vw;
+            height: 420px;
+            max-height: 70vh;
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 14px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        #chat-window.open {
+            display: flex;
+        }
+
+        #chat-header {
+            background: linear-gradient(135deg, #1e293b, #020617);
+            padding: 14px 16px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        #chat-header span i {
+            color: #38bdf8;
+            margin-right: 8px;
+        }
+
+        #chat-close {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        #chat-messages {
+            flex: 1;
+            padding: 14px;
+            overflow-y: auto;
+            font-size: 0.9rem;
+        }
+
+        .chat-msg {
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .chat-msg.bot {
+            color: #e5e7eb;
+        }
+
+        .chat-msg.bot .bubble {
+            background: #020617;
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: inline-block;
+        }
+
+        .chat-msg.user {
+            text-align: right;
+        }
+
+        .chat-msg.user .bubble {
+            background: #38bdf8;
+            color: #020617;
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: inline-block;
+        }
+
+        #chat-input-row {
+            display: flex;
+            border-top: 1px solid #1e293b;
+        }
+
+        #chat-input {
+            flex: 1;
+            border: none;
+            background: #020617;
+            color: #e5e7eb;
+            padding: 12px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        #chat-send {
+            background: #38bdf8;
+            border: none;
+            color: #020617;
+            padding: 0 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .chat-suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 0 14px 10px 14px;
+        }
+
+        .chat-suggestion-btn {
+            background: #020617;
+            border: 1px solid #1e293b;
+            color: #cbd5f5;
+            border-radius: 20px;
+            padding: 6px 10px;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+
+        .chat-suggestion-btn:hover {
+            border-color: #38bdf8;
+        }
     </style>
 </head>
 <body>
@@ -109,6 +317,31 @@
     <h1>Matodzi Innovators</h1>
     <p>Digital Solutions for Modern Businesses</p>
 </header>
+
+<section class="profile-section">
+    <h3><i class="fas fa-user"></i> Meet the Founder</h3>
+    <div class="profile-card">
+        <img src="images/mine.jpeg" alt="Takalani Matodzi" class="profile-photo">
+        <div class="profile-info">
+            <h4>Takalani Matodzi</h4>
+            <p class="profile-role">ICT Student & Aspiring Application Developer</p>
+            <p>
+                Studying ICT in Application Development at iYuniversity Walter Sisulu formerly known as Walter Sisul University.
+                Passionate about building practical, modern software — from web and mobile
+                apps to desktop systems — and turning coursework into real-world projects.
+            </p>
+            <div class="skills-grid">
+                <div class="skill-pill"><i class="fab fa-java"></i>Java & OOP</div>
+                <div class="skill-pill"><i class="fas fa-database"></i>Database Systems & SQL</div>
+                <div class="skill-pill"><i class="fas fa-microchip"></i>Computer Architecture</div>
+                <div class="skill-pill"><i class="fab fa-html5"></i>HTML, CSS & JavaScript</div>
+                <div class="skill-pill"><i class="fab fa-php"></i>PHP</div>
+                <div class="skill-pill"><i class="fas fa-desktop"></i>C# / WinForms</div>
+                <div class="skill-pill"><i class="fab fa-python"></i>Python</div>
+            </div>
+        </div>
+    </div>
+</section>
 
 <section class="services-section">
     <h3><i class="fas fa-laptop-code"></i> Our Services</h3>
@@ -210,6 +443,103 @@
 <footer>
     © 2026 Matodzi Innovators | Built by Takalani Matodzi
 </footer>
+
+<!-- AI Chatbot Widget -->
+<button id="chat-toggle" title="Ask about Takalani"><i class="fas fa-comment-dots"></i></button>
+
+<div id="chat-window">
+    <div id="chat-header">
+        <span><i class="fas fa-robot"></i>Ask about Takalani</span>
+        <button id="chat-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="chat-messages"></div>
+    <div class="chat-suggestions">
+        <button class="chat-suggestion-btn" data-q="What does Takalani study?">Studies?</button>
+        <button class="chat-suggestion-btn" data-q="What skills does Takalani have?">Skills?</button>
+        <button class="chat-suggestion-btn" data-q="Tell me about his projects">Projects?</button>
+        <button class="chat-suggestion-btn" data-q="How can I contact him?">Contact?</button>
+    </div>
+    <div id="chat-input-row">
+        <input type="text" id="chat-input" placeholder="Ask a question...">
+        <button id="chat-send"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<script>
+    // Knowledge base about Takalani — edit these facts to keep the bot's answers accurate.
+    const profile = {
+        name: "Takalani Matodzi",
+        role: "ICT student and aspiring Application Developer",
+        education: "Studying Computing / Information Technology at Walter Sisulu University, with coursework in Computer Architecture, Object-Oriented Programming (Java), and Database Systems.",
+        skills: "Java & OOP, SQL & Database design, Computer Architecture (MIPS assembly, CPU/cache concepts), HTML/CSS/JavaScript, PHP, and C# / WinForms desktop development.",
+        projects: [
+            "Mr Cliff Tours — a full-stack PHP, HTML, CSS and JavaScript web application (live at mrclifftours.co.za).",
+            "WSU Sports — a frontend prototype web app built with HTML, CSS and JavaScript (live prototype at wsusportshub.netlify.app).",
+            "WinForms Community Platform — a desktop prototype featuring community updates, a marketplace, a job board, and an AI chatbot."
+        ],
+        contact: "Email: matodzitakalani0@gmail.com, GitHub: github.com/Takalani-Matodzi, WhatsApp: +27 75 028 8543.",
+        company: "He also runs Matodzi Innovators, offering website design, web apps, mobile apps and cross-platform app development."
+    };
+
+    const rules = [
+        { keys: ["study", "studying", "course", "degree", "university", "school", "education"], answer: profile.education },
+        { keys: ["skill", "know", "language", "tech", "stack", "good at"], answer: `Takalani's skills include: ${profile.skills}` },
+        { keys: ["project", "built", "portfolio", "work he", "made"], answer: `Here are some of his projects:\n- ${profile.projects.join("\n- ")}` },
+        { keys: ["contact", "email", "reach", "whatsapp", "github", "phone"], answer: profile.contact },
+        { keys: ["company", "innovators", "business", "service"], answer: profile.company },
+        { keys: ["who is", "who's", "about him", "tell me about takalani", "bio"], answer: `${profile.name} is ${profile.role}. ${profile.education}` },
+        { keys: ["hello", "hi", "hey"], answer: `Hi! I'm a small assistant that can answer questions about ${profile.name} — his studies, skills, projects, or how to contact him.` }
+    ];
+
+    function getAnswer(question) {
+        const q = question.toLowerCase();
+        for (const rule of rules) {
+            if (rule.keys.some(k => q.includes(k))) return rule.answer;
+        }
+        return `I'm not sure about that, but I can tell you about ${profile.name}'s studies, skills, projects, or contact info — try asking one of those!`;
+    }
+
+    const chatToggle = document.getElementById('chat-toggle');
+    const chatWindow = document.getElementById('chat-window');
+    const chatClose = document.getElementById('chat-close');
+    const chatMessages = document.getElementById('chat-messages');
+    const chatInput = document.getElementById('chat-input');
+    const chatSend = document.getElementById('chat-send');
+
+    function addMessage(text, sender) {
+        const msg = document.createElement('div');
+        msg.className = `chat-msg ${sender}`;
+        const bubble = document.createElement('span');
+        bubble.className = 'bubble';
+        bubble.innerText = text;
+        msg.appendChild(bubble);
+        chatMessages.appendChild(msg);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function handleQuestion(question) {
+        if (!question.trim()) return;
+        addMessage(question, 'user');
+        chatInput.value = '';
+        setTimeout(() => addMessage(getAnswer(question), 'bot'), 300);
+    }
+
+    chatToggle.addEventListener('click', () => {
+        chatWindow.classList.toggle('open');
+        if (chatWindow.classList.contains('open') && chatMessages.children.length === 0) {
+            addMessage(`Hi, I'm ${profile.name}'s portfolio assistant. Ask me about his studies, skills, projects, or how to get in touch.`, 'bot');
+        }
+    });
+
+    chatClose.addEventListener('click', () => chatWindow.classList.remove('open'));
+
+    chatSend.addEventListener('click', () => handleQuestion(chatInput.value));
+    chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleQuestion(chatInput.value); });
+
+    document.querySelectorAll('.chat-suggestion-btn').forEach(btn => {
+        btn.addEventListener('click', () => handleQuestion(btn.dataset.q));
+    });
+</script>
 
 </body>
 </html>
