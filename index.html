@@ -1,502 +1,546 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Matodzi Innovators | Digital Solutions</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071321">
+  <meta name="description" content="Matodzi Digital Solutions builds thoughtful digital products through software development, cybersecurity-conscious design and digital innovation.">
+  <title>Matodzi Digital Solutions | Build. Innovate. Secure.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='47' fill='%23071321' stroke='%2336d6c3' stroke-width='5'/%3E%3Ccircle cx='50' cy='50' r='40' fill='%2335d2bf'/%3E%3Ccircle cx='50' cy='24' r='5.8' fill='%23071321'/%3E%3Cpath d='M25 72V39L50 60L75 39V72' fill='none' stroke='%23071321' stroke-width='8.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #071321;
+      --bg-soft: #0b1b2b;
+      --surface: #102438;
+      --surface-light: #142d42;
+      --text: #edf5f7;
+      --muted: #a6bac5;
+      --teal: #36d6c3;
+      --cyan: #66c9ed;
+      --gold: #e8bd72;
+      --line: rgba(177, 211, 221, .13);
+      --shadow: 0 22px 60px rgba(0,0,0,.25);
+      --header-bg: rgba(7,19,33,.88);
+      --mobile-nav-bg: #0b1b2b;
+      --code-bg: #071522;
+      --chat-bg: #0b1b2b;
+      --chat-header-bg: #102438;
+      --chat-bubble: #142d42;
+      --logo-core: #071321;
+      --radius: 20px;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f5f9fb;
+      --bg-soft: #eaf2f5;
+      --surface: #ffffff;
+      --surface-light: #f0f7f9;
+      --text: #102332;
+      --muted: #587080;
+      --teal: #087f78;
+      --cyan: #168cb8;
+      --gold: #a66a11;
+      --line: rgba(13,54,72,.14);
+      --shadow: 0 22px 60px rgba(16,44,58,.12);
+      --header-bg: rgba(245,249,251,.9);
+      --mobile-nav-bg: #f5f9fb;
+      --code-bg: #102332;
+      --chat-bg: #f5f9fb;
+      --chat-header-bg: #eaf2f5;
+      --chat-bubble: #eaf2f5;
+      --logo-core: #f5f9fb;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .site-header { position: sticky; top: 0; z-index: 50; background: var(--header-bg); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: Manrope, sans-serif; font-weight: 800; letter-spacing: -.4px; min-width: 0; }
+    .brand-mark { width: 52px; height: 52px; flex: 0 0 52px; display: grid; place-items: center; padding: 3px; border-radius: 50%; background: conic-gradient(from 25deg, #32d6c2 0deg, #62c9ed 145deg, #e8bd72 245deg, #32d6c2 360deg); box-shadow: 0 0 0 1px rgba(54,214,195,.16), 0 8px 24px rgba(54,214,195,.18); }
+    .brand-mark-inner { width: 100%; height: 100%; display: grid; place-items: center; overflow: hidden; border-radius: 50%; background: #35d2bf; }
+    .brand-symbol { display: block; width: 100%; height: 100%; }
+    .brand-copy { display: block; line-height: 1.15; }
+    .brand-name { display: block; color: var(--text); font: 800 1.12rem/1.05 Manrope, sans-serif; letter-spacing: -.65px; }
+    .brand small { display: block; color: var(--cyan); font: 700 9px 'DM Sans', sans-serif; letter-spacing: 1.55px; text-transform: uppercase; margin-top: 5px; }
+    .brand-tagline { margin-top: 13px; color: var(--muted); font-size: .91rem; font-weight: 600; letter-spacing: .15px; }
+    .brand-tagline strong { color: var(--teal); font-weight: 700; }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 999px; padding: 12px 20px; color: #061521; background: linear-gradient(120deg, var(--teal), var(--cyan)); font-weight: 700; transition: transform .2s, box-shadow .2s; cursor: pointer; }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(54,214,195,.2); }
+    .menu-toggle { display: none; background: transparent; border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 9px 12px; }
+    .theme-toggle { width: 42px; height: 42px; flex: 0 0 42px; display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--text); background: var(--surface); cursor: pointer; transition: transform .2s, border-color .2s, background .2s; }
+    .theme-toggle:hover { transform: translateY(-2px); border-color: var(--teal); }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
+    .hero-pill { padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--surface); font-size: .78rem; font-weight: 600; }
+    .hero-pill i { color: var(--teal); margin-right: 6px; }
+    .brand-promise { margin-top: 26px; color: var(--text); font-family: Manrope, sans-serif; font-weight: 800; letter-spacing: -.3px; }
+    .brand-promise span { color: var(--teal); }
+    .value-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; }
+    .value-item { display: flex; align-items: center; gap: 12px; padding: 15px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
+    .value-item i { color: var(--teal); font-size: 1.1rem; }
+    .value-item strong { display: block; font-size: .88rem; }
+    .value-item span { display: block; color: var(--muted); font-size: .75rem; }
+    .section-kicker { color: var(--teal); font-size: .78rem; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; }
+    .founder-inline { display: flex; align-items: center; gap: 13px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .founder-inline img { width: 48px; height: 48px; object-fit: cover; border-radius: 50%; border: 2px solid var(--teal); }
+    .founder-inline strong { display: block; }
+    .founder-inline span { color: var(--muted); font-size: .82rem; }
 
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #0f172a;
-            color: #e5e7eb;
-        }
-
-        header {
-            padding: 60px 20px;
-            text-align: center;
-            background: linear-gradient(135deg, #1e293b, #020617);
-        }
-
-        header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-
-        header p {
-            font-size: 1.1rem;
-            color: #cbd5f5;
-        }
-
-        section {
-            padding: 60px 20px;
-            max-width: 1100px;
-            margin: auto;
-        }
-
-        .services-section h3,
-        .projects-section h3 {
-            text-align: center;
-            margin-bottom: 40px;
-            font-size: 1.8rem;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 25px;
-        }
-
-        .service-item {
-            background: #020617;
-            border-radius: 12px;
-            padding: 25px;
-            text-align: center;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .service-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-        }
-
-        .service-icon {
-            font-size: 2rem;
-            margin-bottom: 15px;
-            color: #38bdf8;
-        }
-
-        .projects-section img {
-            width: 100%;
-            border-radius: 8px;
-            margin-bottom: 15px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px 20px;
-            background: #020617;
-            color: #94a3b8;
-        }
-
-        a {
-            color: #38bdf8;
-            text-decoration: none;
-        }
-
-        /* ---- Profile section ---- */
-        .profile-section h3 {
-            text-align: center;
-            margin-bottom: 40px;
-            font-size: 1.8rem;
-        }
-
-        .profile-card {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 35px;
-            background: #020617;
-            border-radius: 12px;
-            padding: 35px;
-        }
-
-        .profile-photo {
-            width: 160px;
-            height: 160px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 3px solid #38bdf8;
-            flex-shrink: 0;
-        }
-
-        .profile-info {
-            flex: 1;
-            min-width: 240px;
-        }
-
-        .profile-info h4 {
-            margin: 0 0 5px 0;
-            font-size: 1.4rem;
-        }
-
-        .profile-info .profile-role {
-            color: #38bdf8;
-            margin: 0 0 15px 0;
-            font-weight: bold;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-            margin-top: 30px;
-        }
-
-        .skill-pill {
-            background: #0f172a;
-            border: 1px solid #1e293b;
-            border-radius: 8px;
-            padding: 14px;
-            text-align: center;
-        }
-
-        .skill-pill i {
-            color: #38bdf8;
-            margin-right: 6px;
-        }
-
-        /* ---- AI chatbot widget ---- */
-        #chat-toggle {
-            position: fixed;
-            bottom: 25px;
-            right: 25px;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: #38bdf8;
-            color: #020617;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
-            z-index: 1000;
-            transition: transform 0.2s;
-        }
-
-        #chat-toggle:hover {
-            transform: scale(1.08);
-        }
-
-        #chat-window {
-            position: fixed;
-            bottom: 100px;
-            right: 25px;
-            width: 320px;
-            max-width: 90vw;
-            height: 420px;
-            max-height: 70vh;
-            background: #0f172a;
-            border: 1px solid #1e293b;
-            border-radius: 14px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
-            display: none;
-            flex-direction: column;
-            overflow: hidden;
-            z-index: 1000;
-        }
-
-        #chat-window.open {
-            display: flex;
-        }
-
-        #chat-header {
-            background: linear-gradient(135deg, #1e293b, #020617);
-            padding: 14px 16px;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        #chat-header span i {
-            color: #38bdf8;
-            margin-right: 8px;
-        }
-
-        #chat-close {
-            background: none;
-            border: none;
-            color: #94a3b8;
-            font-size: 1.1rem;
-            cursor: pointer;
-        }
-
-        #chat-messages {
-            flex: 1;
-            padding: 14px;
-            overflow-y: auto;
-            font-size: 0.9rem;
-        }
-
-        .chat-msg {
-            margin-bottom: 12px;
-            line-height: 1.4;
-        }
-
-        .chat-msg.bot {
-            color: #e5e7eb;
-        }
-
-        .chat-msg.bot .bubble {
-            background: #020617;
-            border-radius: 10px;
-            padding: 10px 12px;
-            display: inline-block;
-        }
-
-        .chat-msg.user {
-            text-align: right;
-        }
-
-        .chat-msg.user .bubble {
-            background: #38bdf8;
-            color: #020617;
-            border-radius: 10px;
-            padding: 10px 12px;
-            display: inline-block;
-        }
-
-        #chat-input-row {
-            display: flex;
-            border-top: 1px solid #1e293b;
-        }
-
-        #chat-input {
-            flex: 1;
-            border: none;
-            background: #020617;
-            color: #e5e7eb;
-            padding: 12px;
-            font-size: 0.9rem;
-            outline: none;
-        }
-
-        #chat-send {
-            background: #38bdf8;
-            border: none;
-            color: #020617;
-            padding: 0 16px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        .chat-suggestions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            padding: 0 14px 10px 14px;
-        }
-
-        .chat-suggestion-btn {
-            background: #020617;
-            border: 1px solid #1e293b;
-            color: #cbd5f5;
-            border-radius: 20px;
-            padding: 6px 10px;
-            font-size: 0.75rem;
-            cursor: pointer;
-        }
-
-        .chat-suggestion-btn:hover {
-            border-color: #38bdf8;
-        }
-    </style>
+    .hero { position: relative; overflow: hidden; padding: 104px 0 92px; background: radial-gradient(ellipse at 80% 18%, rgba(54,214,195,.13), transparent 34%), radial-gradient(ellipse at 8% 80%, rgba(102,201,237,.10), transparent 34%); }
+    .hero:after { content: ''; position: absolute; width: 420px; height: 420px; border: 1px solid rgba(102,201,237,.08); border-radius: 50%; right: -170px; bottom: -250px; box-shadow: 0 0 0 45px rgba(102,201,237,.025), 0 0 0 90px rgba(102,201,237,.02); pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 70px; position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--teal); text-transform: uppercase; letter-spacing: 2px; font-size: .76rem; font-weight: 700; }
+    .eyebrow:before { content: ''; width: 25px; height: 1px; background: var(--teal); }
+    h1, h2, h3, h4 { font-family: Manrope, sans-serif; line-height: 1.2; }
+    h1 { font-size: clamp(2.65rem, 6vw, 4.8rem); letter-spacing: -3px; margin: 20px 0; max-width: 760px; }
+    h1 span { color: var(--teal); }
+    .hero-copy { color: var(--muted); max-width: 650px; font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .button.secondary { color: var(--text); background: transparent; border: 1px solid var(--line); }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 27px; color: var(--muted); font-size: .88rem; }
+    .hero-note i { color: var(--gold); }
+    .hero-panel { padding: 28px; border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(145deg, var(--surface-light), var(--bg-soft)); box-shadow: var(--shadow); transform: rotate(1.5deg); }
+    .panel-top { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: .8rem; }
+    .status { color: var(--teal); font-size: .75rem; }
+    .code-window { margin-top: 24px; padding: 22px; border-radius: 16px; background: var(--code-bg); border: 1px solid var(--line); font: .88rem/2 'DM Sans', sans-serif; color: #c4d8df; }
+    .code-window .green { color: var(--teal); }
+    .code-window .gold { color: var(--gold); }
+    .code-window .blue { color: var(--cyan); }
+    .panel-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; color: var(--muted); font-size: .78rem; }
+    .section { padding: 88px 0; }
+    .section.alt { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-heading { max-width: 680px; margin: 0 auto 44px; text-align: center; }
+    .section-heading .eyebrow { justify-content: center; }
+    .section-heading h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 13px 0; letter-spacing: -1.4px; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .profile-grid { display: grid; grid-template-columns: .72fr 1.28fr; gap: 45px; align-items: center; }
+    .profile-visual { min-height: 360px; border-radius: 26px; border: 1px solid var(--line); background: radial-gradient(circle at 50% 28%, rgba(54,214,195,.22), transparent 38%), linear-gradient(145deg, #17364a, #0b1b2b); display: grid; place-items: center; overflow: hidden; position: relative; }
+    .profile-visual img { width: 190px; height: 190px; border-radius: 50%; object-fit: cover; border: 4px solid rgba(54,214,195,.8); box-shadow: 0 18px 55px rgba(0,0,0,.35); position: relative; z-index: 1; }
+    .profile-visual .orbit { position: absolute; width: 270px; height: 270px; border: 1px solid rgba(102,201,237,.25); border-radius: 50%; }
+    .profile-visual .orbit:before, .profile-visual .orbit:after { content: ''; position: absolute; border: 1px solid rgba(102,201,237,.12); border-radius: 50%; inset: -25px; }
+    .profile-visual .orbit:after { inset: -52px; }
+    .profile-copy h3 { font-size: 1.8rem; margin: 0 0 7px; }
+    .role { color: var(--teal); font-weight: 700; margin: 0 0 20px; }
+    .profile-copy p { color: var(--muted); }
+    .achievement { display: flex; align-items: flex-start; gap: 13px; margin-top: 23px; padding: 17px; background: rgba(232,189,114,.08); border: 1px solid rgba(232,189,114,.22); border-radius: 14px; }
+    .achievement i { color: var(--gold); margin-top: 4px; }
+    .achievement strong { display: block; color: var(--text); }
+    .achievement span { color: var(--muted); font-size: .88rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .skill { padding: 20px 15px; border: 1px solid var(--line); background: var(--surface); border-radius: 15px; text-align: center; transition: transform .2s, border-color .2s; }
+    .skill:hover { transform: translateY(-4px); border-color: rgba(54,214,195,.5); }
+    .skill i { display: block; font-size: 1.55rem; color: var(--teal); margin-bottom: 10px; }
+    .skill span { font-size: .9rem; font-weight: 600; }
+    .skill-note { color: var(--muted); font-size: .86rem; text-align: center; margin-top: 20px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .service-card, .project-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform .25s, border-color .25s, box-shadow .25s; }
+    .service-card { padding: 27px; }
+    .service-card:hover, .project-card:hover { transform: translateY(-6px); border-color: rgba(54,214,195,.38); box-shadow: var(--shadow); }
+    .service-icon { width: 50px; height: 50px; display: grid; place-items: center; border-radius: 15px; background: rgba(54,214,195,.1); color: var(--teal); font-size: 1.25rem; }
+    .service-card h3 { font-size: 1.12rem; margin: 20px 0 9px; }
+    .service-card p { color: var(--muted); font-size: .92rem; margin: 0; }
+    .project-cover { min-height: 180px; display: grid; place-items: center; position: relative; overflow: hidden; background: linear-gradient(135deg, #16475a, #102438); }
+    .project-cover:before { content: ''; position: absolute; width: 180px; height: 180px; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; box-shadow: 0 0 0 25px rgba(255,255,255,.025), 0 0 0 50px rgba(255,255,255,.02); }
+    .project-cover i { position: relative; font-size: 3.1rem; color: rgba(237,245,247,.9); }
+    .project-cover img { width: 100%; height: 180px; object-fit: cover; position: absolute; inset: 0; }
+    .project-body { padding: 22px; }
+    .project-topline { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .project-topline h3 { font-size: 1.08rem; margin: 0; }
+    .tag { display: inline-block; color: var(--teal); background: rgba(54,214,195,.09); border: 1px solid rgba(54,214,195,.18); border-radius: 999px; padding: 4px 9px; font-size: .68rem; white-space: nowrap; }
+    .tag.gold { color: var(--gold); background: rgba(232,189,114,.08); border-color: rgba(232,189,114,.2); }
+    .project-body p { min-height: 76px; color: var(--muted); font-size: .88rem; margin: 13px 0; }
+    .project-tech { color: #8faab7; font-size: .76rem; margin-bottom: 15px; }
+    .project-link { color: var(--teal); font-weight: 700; font-size: .86rem; }
+    .project-link:hover { color: var(--cyan); }
+    .about-band { display: grid; grid-template-columns: 1fr auto; gap: 25px; align-items: center; padding: 35px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(110deg, var(--surface-light), var(--surface)); }
+    .about-band h2 { margin: 0 0 10px; font-size: 1.7rem; }
+    .about-band p { margin: 0; color: var(--muted); max-width: 720px; }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 35px; }
+    .contact-copy h2 { font-size: 2.2rem; margin: 10px 0; }
+    .contact-copy p { color: var(--muted); }
+    .contact-list { display: grid; gap: 13px; margin-top: 25px; }
+    .contact-item { display: flex; align-items: center; gap: 13px; color: var(--muted); }
+    .contact-item i { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; color: var(--teal); background: rgba(54,214,195,.1); }
+    .contact-item a:hover { color: var(--teal); }
+    .contact-panel { padding: 28px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); }
+    .contact-panel h3 { margin: 0 0 10px; }
+    .contact-panel p { color: var(--muted); margin-top: 0; }
+    .contact-panel .button { margin-top: 10px; }
+    footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .footer-inner strong { color: var(--text); }
+    /* Portfolio assistant */
+    #chat-toggle { position: fixed; right: 24px; bottom: 24px; z-index: 100; width: 60px; height: 60px; border: 0; border-radius: 50%; color: #061521; background: linear-gradient(135deg, var(--teal), var(--cyan)); font-size: 1.35rem; cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+    #chat-window { position: fixed; z-index: 101; right: 24px; bottom: 96px; width: 360px; max-width: calc(100vw - 32px); height: 490px; max-height: calc(100vh - 125px); display: none; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 19px; background: var(--chat-bg); box-shadow: 0 25px 70px rgba(0,0,0,.5); }
+    #chat-window.open { display: flex; }
+    .chat-header { display: flex; align-items: center; justify-content: space-between; padding: 15px 17px; background: var(--chat-header-bg); border-bottom: 1px solid var(--line); }
+    .chat-title { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .chat-title i { color: var(--teal); }
+    .chat-subtitle { display: block; color: var(--muted); font-size: .7rem; font-weight: 400; }
+    #chat-close { border: 0; color: var(--muted); background: transparent; cursor: pointer; font-size: 1.1rem; }
+    #chat-messages { flex: 1; overflow-y: auto; padding: 16px; }
+    .chat-msg { margin-bottom: 12px; display: flex; }
+    .chat-msg.user { justify-content: flex-end; }
+    .bubble { max-width: 88%; padding: 10px 12px; border-radius: 13px; white-space: pre-line; font-size: .85rem; line-height: 1.5; background: var(--chat-bubble); color: var(--text); }
+    .chat-msg.user .bubble { color: #061521; background: var(--teal); }
+    .chat-suggestions { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 13px 12px; }
+    .chat-suggestion { padding: 6px 9px; border: 1px solid var(--line); border-radius: 20px; color: var(--muted); background: transparent; font-size: .72rem; cursor: pointer; }
+    .chat-suggestion:hover { border-color: var(--teal); color: var(--teal); }
+    .chat-input-row { display: flex; border-top: 1px solid var(--line); }
+    #chat-input { flex: 1; min-width: 0; padding: 14px; border: 0; outline: 0; color: var(--text); background: var(--surface); }
+    #chat-send { width: 52px; border: 0; color: #061521; background: var(--teal); cursor: pointer; }
+    @media (max-width: 850px) {
+      .hero-grid, .profile-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 45px; }
+      .hero-panel { max-width: 520px; }
+      .skills-grid { grid-template-columns: repeat(3, 1fr); }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .profile-visual { min-height: 300px; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 30px, 1120px); }
+      .nav { min-height: 68px; gap: 12px; }
+      .menu-toggle { display: block; }
+      .brand { gap: 9px; }
+      .brand-mark { width: 46px; height: 46px; flex-basis: 46px; }
+      .brand-name { font-size: 1.02rem; }
+      .brand small { font-size: 8px; letter-spacing: 1.25px; }
+      .nav-cta { display: none; }
+      .theme-toggle { margin-left: auto; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 22px; background: var(--mobile-nav-bg); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 15px; }
+      .nav-links.open { display: flex; }
+      .hero { padding: 75px 0 65px; }
+      h1 { letter-spacing: -1.8px; }
+      .section { padding: 68px 0; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .cards { grid-template-columns: 1fr; }
+      .value-strip { grid-template-columns: 1fr; }
+      .project-body p { min-height: 0; }
+      .about-band { grid-template-columns: 1fr; padding: 25px; }
+      .footer-inner { flex-direction: column; }
+      body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+      .mobile-bottom-nav {
+        position: fixed;
+        z-index: 90;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 2px;
+        padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+        background: color-mix(in srgb, var(--surface) 94%, transparent);
+        border-top: 1px solid var(--line);
+        box-shadow: 0 -10px 30px rgba(0,0,0,.12);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+      .mobile-nav-item {
+        position: relative;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        min-height: 48px;
+        padding: 3px 2px;
+        border-radius: 12px;
+        color: var(--muted);
+        font-size: .66rem;
+        font-weight: 600;
+        line-height: 1.15;
+        transition: color .2s, background .2s, transform .2s;
+      }
+      .mobile-nav-item i { font-size: 1.05rem; }
+      .mobile-nav-item.active { color: var(--teal); background: rgba(54,214,195,.09); }
+      .mobile-nav-item.active:before {
+        content: '';
+        position: absolute;
+        top: -8px;
+        left: 32%;
+        right: 32%;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--teal);
+      }
+      .mobile-nav-item:active { transform: scale(.96); }
+      #chat-toggle { right: 16px; bottom: calc(82px + env(safe-area-inset-bottom)); }
+      #chat-window {
+        right: 12px;
+        bottom: calc(148px + env(safe-area-inset-bottom));
+        width: min(380px, calc(100vw - 24px));
+        height: min(490px, 62dvh);
+        max-height: calc(100dvh - 165px - env(safe-area-inset-bottom));
+      }
+    }
+    @media (min-width: 621px) { .mobile-bottom-nav { display: none; } }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
 </head>
 <body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Matodzi Digital Solutions home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-mark-inner">
+            <svg class="brand-symbol" viewBox="0 0 100 100" role="img" aria-label="M symbol">
+              <circle cx="50" cy="24" r="5.8" fill="#071321" />
+              <path d="M25 72 V39 L50 60 L75 39 V72" fill="none" stroke="#071321" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </span>
+        <span class="brand-copy"><span class="brand-name">Matodzi</span><small>Digital Solutions</small></span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#services">Services</a><a href="#capabilities">Capabilities</a><a href="#projects">Our Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><i class="fa-solid fa-sun"></i></button>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      <a class="nav-cta" href="#contact">Get a quote <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </header>
 
-<header> 
- 
-    <a href="index.html">
-        <img src="images/logo.png" 
-             alt="Matodzi Innovators Logo" 
-             style="
-                width:120px;
-                height:120px;
-                object-fit: cover;
-                border-radius: 50%;
-                border: 3px solid #38bdf8;
-                margin-bottom:20px;
-             ">
+  <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+    <a href="#home" class="mobile-nav-item active" aria-current="page" aria-label="Home">
+      <i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span>
     </a>
+    <a href="#services" class="mobile-nav-item" aria-label="Services">
+      <i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Services</span>
+    </a>
+    <a href="#projects" class="mobile-nav-item" aria-label="Our work">
+      <i class="fa-solid fa-code" aria-hidden="true"></i><span>Work</span>
+    </a>
+    <a href="#about" class="mobile-nav-item" aria-label="About us">
+      <i class="fa-solid fa-building" aria-hidden="true"></i><span>About</span>
+    </a>
+    <a href="#contact" class="mobile-nav-item" aria-label="Contact">
+      <i class="fa-solid fa-envelope" aria-hidden="true"></i><span>Contact</span>
+    </a>
+  </nav>
 
-    <h1>Matodzi Innovators</h1>
-    <p>Digital Solutions for Modern Businesses</p>
-</header>
-
-<section class="profile-section">
-    <h3><i class="fas fa-user"></i> Meet the Founder</h3>
-    <div class="profile-card">
-        <img src="images/mine.jpeg" alt="Takalani Matodzi" class="profile-photo">
-        <div class="profile-info">
-            <h4>Takalani Lawrence Matodzi</h4>
-            <p class="profile-role">ICT Student & Aspiring Application Developer</p>
-            <p>
-                Studying ICT in Application Development at iYuniversity Walter Sisulu formerly known as Walter Sisul University(WSU).
-                Passionate about building practical, modern software — from web and mobile
-                apps to desktop systems — and turning coursework into real-world projects.
-            </p>
-            <div class="skills-grid">
-                <div class="skill-pill"><i class="fab fa-java"></i>Java & OOP</div>
-                <div class="skill-pill"><i class="fas fa-database"></i>Database Systems & SQL</div>
-                <div class="skill-pill"><i class="fas fa-microchip"></i>Computer Architecture</div>
-                <div class="skill-pill"><i class="fab fa-html5"></i>HTML, CSS & JavaScript</div>
-                <div class="skill-pill"><i class="fab fa-php"></i>PHP</div>
-                <div class="skill-pill"><i class="fas fa-desktop"></i>C# / WinForms</div>
-                <div class="skill-pill"><i class="fab fa-python"></i>Python</div>
-            </div>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Software development · Cybersecurity · Digital innovation</span>
+          <h1>Build. <span>Innovate.</span><br>Secure.</h1>
+          <p class="hero-copy">Turning ideas into powerful digital solutions. Matodzi Digital Solutions designs and develops practical software experiences that help businesses and communities solve real-world problems.</p>
+          <div class="hero-pills" aria-label="Our focus areas">
+            <span class="hero-pill"><i class="fa-solid fa-code"></i>Software Development</span>
+            <span class="hero-pill"><i class="fa-solid fa-shield-halved"></i>Cybersecurity</span>
+            <span class="hero-pill"><i class="fa-solid fa-lightbulb"></i>Digital Innovation</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button" href="#services">Explore our services <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="button secondary" href="#projects">View our work</a>
+          </div>
+          <div class="brand-tagline">Thoughtful Technology. <strong>Practical Impact.</strong></div>
+          <div class="brand-promise">Innovative Solutions. <span>A Smarter Tomorrow.</span></div>
         </div>
+        <div class="hero-panel" aria-label="Development themed visual">
+          <div class="panel-top"><span><i class="fa-solid fa-terminal"></i> &nbsp; BUILD / INNOVATE / SECURE</span><span class="status">● SOLUTION MODE</span></div>
+          <div class="code-window">
+            <div><span class="green">const</span> <span class="blue">idea</span> = <span class="gold">"real-world problem"</span>;</div>
+            <div><span class="green">const</span> solution = build(idea);</div>
+            <div>&nbsp;</div>
+            <div><span class="green">if</span> (solution.isUseful) {</div>
+            <div>&nbsp;&nbsp;secure(solution);</div>
+            <div>&nbsp;&nbsp;launch(solution);</div>
+            <div>&nbsp;&nbsp;improve(solution);</div>
+            <div>}</div>
+          </div>
+          <div class="panel-footer"><span><i class="fa-solid fa-laptop-code"></i> Purpose-built software</span><span><i class="fa-solid fa-lock"></i> Security-aware</span></div>
+        </div>
+      </div>
+      <div class="container value-strip">
+        <div class="value-item"><i class="fa-solid fa-cubes"></i><div><strong>Built around your needs</strong><span>Solutions shaped by real requirements</span></div></div>
+        <div class="value-item"><i class="fa-solid fa-shield-halved"></i><div><strong>Security-conscious</strong><span>Responsible development practices</span></div></div>
+        <div class="value-item"><i class="fa-solid fa-arrow-trend-up"></i><div><strong>Designed to evolve</strong><span>Practical foundations for growth</span></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">What we do</span><h2>Digital services with purpose</h2><p>From a strong online presence to software that supports everyday operations, we focus on solutions shaped around real needs.</p></div>
+        <div class="cards">
+          <article class="service-card"><div class="service-icon"><i class="fa-solid fa-globe"></i></div><h3>Website Design & Development</h3><p>Responsive, professional websites that communicate your brand clearly and make it easier for customers to connect with you.</p></article>
+          <article class="service-card"><div class="service-icon"><i class="fa-solid fa-window-maximize"></i></div><h3>Web Applications</h3><p>Custom browser-based systems for business workflows, bookings, information management and digital services.</p></article>
+          <article class="service-card"><div class="service-icon"><i class="fa-solid fa-mobile-screen-button"></i></div><h3>Mobile App Development</h3><p>Mobile-focused application experiences designed to make useful services accessible on the devices people use every day.</p></article>
+          <article class="service-card"><div class="service-icon"><i class="fa-solid fa-desktop"></i></div><h3>Desktop Applications</h3><p>Purpose-built desktop software and management tools that help organise information and simplify operational tasks.</p></article>
+          <article class="service-card"><div class="service-icon"><i class="fa-solid fa-database"></i></div><h3>Database Solutions</h3><p>Structured data design and database integration to support dependable application functionality and information management.</p></article>
+          <article class="service-card"><div class="service-icon"><i class="fa-solid fa-lock"></i></div><h3>Security-conscious Development</h3><p>A development approach that considers safer data handling, access control and secure design principles from the start.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="capabilities">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">How we build</span><h2>Development capabilities</h2><p>We bring together practical development technologies and thoughtful engineering to create solutions suited to each project's goals.</p></div>
+        <div class="skills-grid">
+          <div class="skill"><i class="fa-brands fa-java"></i><span>Java & OOP</span></div>
+          <div class="skill"><i class="fa-brands fa-python"></i><span>Python</span></div>
+          <div class="skill"><i class="fa-brands fa-js"></i><span>JavaScript</span></div>
+          <div class="skill"><i class="fa-solid fa-hashtag"></i><span>C# / .NET</span></div>
+          <div class="skill"><i class="fa-brands fa-php"></i><span>PHP</span></div>
+          <div class="skill"><i class="fa-solid fa-database"></i><span>SQL & Databases</span></div>
+          <div class="skill"><i class="fa-brands fa-html5"></i><span>HTML & CSS</span></div>
+          <div class="skill"><i class="fa-solid fa-shield-halved"></i><span>Security-aware design</span></div>
+        </div>
+        <p class="skill-note">Technology choices are matched to the requirements, scale and goals of each project.</p>
+      </div>
+    </section>
+
+    <section class="section alt" id="projects">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Selected work</span><h2>Ideas turned into projects</h2><p>A selection of live work, prototypes and products in development. Each project is labelled by its current stage.</p></div>
+        <div class="cards">
+          <article class="project-card">
+            <div class="project-cover"><img src="images/cliff.png" alt="Mr Cliff Tours website preview" onerror="this.remove()"><i class="fa-solid fa-route"></i></div>
+            <div class="project-body"><div class="project-topline"><h3>Mr Cliff Tours</h3><span class="tag">Live website</span></div><p>A tourism website and web application supporting tour discovery and customer enquiries.</p><div class="project-tech">PHP · HTML · CSS · JavaScript · PDO</div><a class="project-link" href="https://mrclifftours.co.za" target="_blank" rel="noopener noreferrer">Visit live website <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+          </article>
+          <article class="project-card">
+            <div class="project-cover"><img src="images/wsu.png" alt="WSU Sports project preview" onerror="this.remove()"><i class="fa-solid fa-trophy"></i></div>
+            <div class="project-body"><div class="project-topline"><h3>WSU Sports</h3><span class="tag">Prototype</span></div><p>A sports-focused web prototype exploring a central place for university sports information and engagement.</p><div class="project-tech">HTML · CSS · JavaScript</div><a class="project-link" href="https://wsusportshub.netlify.app" target="_blank" rel="noopener noreferrer">View prototype <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+          </article>
+          <article class="project-card">
+            <div class="project-cover"><img src="images/tshakhuma.png" alt="Tshakhuma community platform preview" onerror="this.remove()"><i class="fa-solid fa-people-group"></i></div>
+            <div class="project-body"><div class="project-topline"><h3>Tshakhuma Connect</h3><span class="tag gold">In development</span></div><p>A community platform concept bringing updates, a marketplace, jobs, accommodation, events and issue reporting together.</p><div class="project-tech">React Native · Expo · TypeScript</div></div>
+          </article>
+          <article class="project-card">
+            <div class="project-cover"><i class="fa-solid fa-water"></i></div>
+            <div class="project-body"><div class="project-topline"><h3>Marine Escape</h3><span class="tag gold">Planning & development</span></div><p>A South African cruise marketplace concept connecting customers with boat-cruise experiences across dams, rivers and coastal destinations.</p><div class="project-tech">Marketplace concept · Web & mobile · Security-focused planning</div></div>
+          </article>
+          <article class="project-card">
+            <div class="project-cover"><i class="fa-solid fa-droplet"></i></div>
+            <div class="project-body"><div class="project-topline"><h3>Swivel Water</h3><span class="tag gold">In development</span></div><p>A water-ordering and delivery solution concept focused on simplifying customer orders and local delivery operations.</p><div class="project-tech">.NET 9 · PostgreSQL</div></div>
+          </article>
+          <article class="project-card">
+            <div class="project-cover"><i class="fa-solid fa-laptop-code"></i></div>
+            <div class="project-body"><div class="project-topline"><h3>WinForms Community Platform</h3><span class="tag">Desktop prototype</span></div><p>A desktop community platform prototype featuring community updates, a marketplace, a job board and an AI chatbot concept.</p><div class="project-tech">C# · Windows Forms · SQL Server Express</div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container profile-grid">
+        <div class="profile-visual">
+          <div class="orbit"></div>
+          <img src="images/mine.jpeg" alt="Takalani Lawrence Matodzi, founder of Matodzi Digital Solutions" onerror="this.style.display='none'; this.parentElement.insertAdjacentHTML('beforeend','<div style=&quot;position:relative;z-index:2;text-align:center;color:var(--teal);font-size:5rem&quot;><i class=&quot;fa-solid fa-building&quot;></i></div>')">
+        </div>
+        <div class="profile-copy">
+          <span class="eyebrow">About Matodzi Digital Solutions</span>
+          <h3>Technology with purpose. Solutions that matter.</h3>
+          <p>Matodzi Digital Solutions is a South African software development company creating useful digital products for businesses, organisations and communities. We turn ideas and operational challenges into digital products that are practical, accessible and built with care.</p>
+          <p>Our work spans websites, web applications, mobile-focused experiences, desktop systems and database-driven solutions. We value clear communication, thoughtful user experiences and security-conscious development throughout the process.</p>
+          <div class="achievement"><i class="fa-solid fa-compass"></i><div><strong>Our approach</strong><span>Understand the problem. Build the right solution. Keep improving it.</span></div></div>
+          <div class="founder-inline"><img src="images/mine.jpeg" alt="Takalani Lawrence Matodzi" onerror="this.style.display='none'"><div><strong>Founded by Takalani Lawrence Matodzi</strong><span>ICT graduate · Diploma completed Cum Laude, Walter Sisulu University</span></div></div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+    <section class="section">
+      <div class="container">
+        <div class="about-band"><div><h2>Your next digital solution starts with a good conversation.</h2><p>From the first idea to a working product, Matodzi Digital Solutions helps turn business and community needs into thoughtful digital solutions.</p></div><a class="button" href="#contact">Start a project <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy"><span class="eyebrow">Get in touch</span><h2>Ready to build something meaningful?</h2><p>Tell us what you want to improve, build or bring to life. We will start by understanding the problem and exploring a practical digital solution.</p>
+          <div class="contact-list">
+            <div class="contact-item"><i class="fa-solid fa-envelope"></i><a href="mailto:matodzitakalani0@gmail.com">matodzitakalani0@gmail.com</a></div>
+            <div class="contact-item"><i class="fa-brands fa-github"></i><a href="https://github.com/Takalani-Matodzi" target="_blank" rel="noopener noreferrer">github.com/Takalani-Matodzi</a></div>
+            <div class="contact-item"><i class="fa-brands fa-whatsapp"></i><a href="https://wa.me/27750288543" target="_blank" rel="noopener noreferrer">+27 75 028 8543</a></div>
+          </div>
+        </div>
+        <div class="contact-panel"><h3>Let's build something useful.</h3><p>Share a little about what you have in mind. You can reach out directly by email or WhatsApp.</p><a class="button" href="mailto:matodzitakalani0@gmail.com?subject=Project%20Enquiry">Send an email <i class="fa-solid fa-paper-plane"></i></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> <strong>Matodzi Digital Solutions</strong>. All rights reserved.</span>
+      <span>Build. Innovate. Secure. · Thoughtful Technology. Practical Impact.</span>
     </div>
-</section>
+  </footer>
 
-<section class="services-section">
-    <h3><i class="fas fa-laptop-code"></i> Our Services</h3>
-
-    <div class="services-grid">
-        <div class="service-item">
-            <div class="service-icon"><i class="fas fa-globe"></i></div>
-            <h4>Website Design</h4>
-            <p>Responsive, modern websites that convert visitors into customers.</p>
-        </div>
-
-        <div class="service-item">
-            <div class="service-icon"><i class="fas fa-layer-group"></i></div>
-            <h4>Web Applications</h4>
-            <p>Custom web applications for business automation and management.</p>
-        </div>
-
-        <div class="service-item">
-            <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
-            <h4>Mobile Apps</h4>
-            <p>iOS & Android applications for enhanced customer engagement.</p>
-        </div>
-
-        <div class="service-item">
-            <div class="service-icon"><i class="fas fa-sync-alt"></i></div>
-            <h4>Cross-Platform Apps</h4>
-            <p>Single codebase applications that work everywhere.</p>
-        </div>
-    </div>
-</section>
-
-<section class="projects-section">
-    <h3><i class="fas fa-folder-open"></i> Projects</h3>
-    <div class="services-grid">
-        <div class="service-item">
-            <img src="images/cliff.png" alt="Mr Cliff Tours Screenshot">
-            <h4>Mr Cliff Tours</h4>
-            <p>Full-stack web application using PHP, HTML, CSS, and JavaScript.</p>
-            <p>🌐 <a href="https://mrclifftours.co.za" target="_blank">Live Site</a></p>
-        </div>
-
-        <div class="service-item">
-            <img src="images/wsu.png" alt="WSU Sports Screenshot">
-            <h4>WSU Sports</h4>
-            <p>Web application prototype demonstrating frontend skills with HTML, CSS, and JavaScript.</p>
-            <p>🌐 <a href="https://wsusportshub.netlify.app" target="_blank">Live Prototype</a></p>
-        </div>
-
-        <div class="service-item">
-            <img src="images/tshakhuma.png" alt="WinForms Community Platform Screenshot">
-            <h4>WinForms Community Platform</h4>
-            <p>Desktop prototype with community updates, marketplace, job board, and AI chatbot.</p>
-            <p>💻 Source code available on GitHub</p>
-        </div>
-    </div>
-</section>
-
-<section>
-    <h3 style="text-align:center;">About</h3>
-    <p style="max-width:700px;margin:auto;text-align:center;">
-        Matodzi Innovators provides digital solutions including websites, web applications,
-        and desktop systems. Founded by an ICT student and aspiring Application Developer,
-        focused on building modern, practical software solutions.
-    </p>
-</section>
-
-<section>
-    <h3 style="text-align:center;">Contact</h3>
-
-    <p style="text-align:center; font-size: 1.05rem;">
-
-        <i class="fas fa-envelope"></i>
-        Email:
-        <a href="mailto:matodzitakalani0@gmail.com">
-            matodzitakalani0@gmail.com
-        </a>
-        <br><br>
-
-        
-        <i class="fab fa-github"></i>
-        GitHub:
-        <a href="https://github.com/Takalani-Matodzi" target="_blank">
-            github.com/Takalani-Matodzi
-        </a>
-        <br><br>
-
-       
-        <i class="fab fa-whatsapp" style="color: #25D366;"></i>
-        WhatsApp:
-        <a href="https://wa.me/27750288543" 
-           target="_blank" 
-           style="color: #25D366; font-weight: bold;">
-            +27 75 028 8543
-        </a>
-
-    </p>
-</section>
-
-<footer>
-    © 2026 Matodzi Innovators | Built by Takalani Matodzi
-</footer>
-
-<!-- AI Chatbot Widget -->
-<button id="chat-toggle" title="Ask about Takalani"><i class="fas fa-comment-dots"></i></button>
-
-<div id="chat-window">
-    <div id="chat-header">
-        <span><i class="fas fa-robot"></i>Ask about Takalani</span>
-        <button id="chat-close"><i class="fas fa-times"></i></button>
-    </div>
-    <div id="chat-messages"></div>
+  <button id="chat-toggle" aria-label="Open Matodzi Digital Solutions assistant" aria-controls="chat-window" aria-expanded="false"><i class="fa-solid fa-comment-dots"></i></button>
+  <div id="chat-window" role="dialog" aria-label="Matodzi Digital Solutions assistant" aria-modal="false">
+    <div class="chat-header"><div class="chat-title"><i class="fa-solid fa-robot"></i><div>Matodzi Digital Solutions Assistant<span class="chat-subtitle">Services, projects and enquiries</span></div></div><button id="chat-close" aria-label="Close assistant"><i class="fa-solid fa-xmark"></i></button></div>
+    <div id="chat-messages" aria-live="polite"></div>
     <div class="chat-suggestions">
-        <button class="chat-suggestion-btn" data-q="What does Takalani study?">Studies?</button>
-        <button class="chat-suggestion-btn" data-q="What skills does Takalani have?">Skills?</button>
-        <button class="chat-suggestion-btn" data-q="Tell me about his projects">Projects?</button>
-        <button class="chat-suggestion-btn" data-q="How can I contact him?">Contact?</button>
+      <button class="chat-suggestion" data-q="Tell me about Matodzi Digital Solutions">About us</button>
+      <button class="chat-suggestion" data-q="What services do you offer?">Services</button>
+      <button class="chat-suggestion" data-q="What is your development approach?">Our approach</button>
+      <button class="chat-suggestion" data-q="Show me the projects">Projects</button>
+      <button class="chat-suggestion" data-q="How do you approach cybersecurity?">Security</button>
+      <button class="chat-suggestion" data-q="How can I contact you?">Contact</button>
     </div>
-    <div id="chat-input-row">
-        <input type="text" id="chat-input" placeholder="Ask a question...">
-        <button id="chat-send"><i class="fas fa-paper-plane"></i></button>
-    </div>
-</div>
+    <div class="chat-input-row"><input id="chat-input" type="text" placeholder="Ask a question..." autocomplete="off"><button id="chat-send" aria-label="Send message"><i class="fa-solid fa-paper-plane"></i></button></div>
+  </div>
 
-<script>
-    // Knowledge base about Takalani — edit these facts to keep the bot's answers accurate.
-    const profile = {
-        name: "Takalani Matodzi",
-        role: "ICT student and aspiring Application Developer",
-        education: "Studying Computing / Information Technology at Walter Sisulu University, with coursework in Computer Architecture, Object-Oriented Programming (Java), and Database Systems.",
-        skills: "Java & OOP, SQL & Database design, Computer Architecture (MIPS assembly, CPU/cache concepts), HTML/CSS/JavaScript, PHP, and C# / WinForms desktop development.",
-        projects: [
-            "Mr Cliff Tours — a full-stack PHP, HTML, CSS and JavaScript web application (live at mrclifftours.co.za).",
-            "WSU Sports — a frontend prototype web app built with HTML, CSS and JavaScript (live prototype at wsusportshub.netlify.app).",
-            "WinForms Community Platform — a desktop prototype featuring community updates, a marketplace, a job board, and an AI chatbot."
-        ],
-        contact: "Email: matodzitakalani0@gmail.com, GitHub: github.com/Takalani-Matodzi, WhatsApp: +27 75 028 8543.",
-        company: "He also runs Matodzi Innovators, offering website design, web apps, mobile apps and cross-platform app development."
+  <script>
+    // Local FAQ assistant: this version uses keyword matching and is not connected to an AI service.
+    const companyInfo = {
+      name: 'Matodzi Digital Solutions',
+      tagline: 'Build. Innovate. Secure. Turning ideas into powerful digital solutions. Thoughtful Technology. Practical Impact. Innovative Solutions. A Smarter Tomorrow.',
+      overview: 'Matodzi Digital Solutions is a South African software development company focused on building practical applications, applying security-conscious design and delivering digital innovation for businesses and communities.',
+      services: 'Our services include website design and development, custom web applications, mobile app development, desktop applications, database solutions and security-conscious software development.',
+      approach: 'We begin by understanding the problem and the people who will use the solution. We then plan, design, develop, test and refine a practical solution, with usability, reliability and security-conscious practices in mind.',
+      projects: [
+        'Mr Cliff Tours — a live tourism website and web application built with PHP, HTML, CSS and JavaScript: https://mrclifftours.co.za',
+        'WSU Sports — a frontend web prototype built with HTML, CSS and JavaScript: https://wsusportshub.netlify.app',
+        'Tshakhuma Connect — a community platform in development using React Native, Expo and TypeScript.',
+        'Marine Escape — a South African cruise marketplace concept in planning and development.',
+        'Swivel Water — a water-ordering and delivery solution in development using .NET 9 and PostgreSQL.',
+        'WinForms Community Platform — a C# desktop prototype with community updates, marketplace, job board and chatbot concept.'
+      ],
+      founder: 'Matodzi Digital Solutions was founded by Takalani Lawrence Matodzi, an ICT graduate who completed a Diploma in Information and Communication Technology at Walter Sisulu University, graduating Cum Laude.',
+      contact: 'Email: matodzitakalani0@gmail.com | GitHub: https://github.com/Takalani-Matodzi | WhatsApp: +27 75 028 8543.'
     };
 
     const rules = [
-        { keys: ["study", "studying", "course", "degree", "university", "school", "education"], answer: profile.education },
-        { keys: ["skill", "know", "language", "tech", "stack", "good at"], answer: `Takalani's skills include: ${profile.skills}` },
-        { keys: ["project", "built", "portfolio", "work he", "made"], answer: `Here are some of his projects:\n- ${profile.projects.join("\n- ")}` },
-        { keys: ["contact", "email", "reach", "whatsapp", "github", "phone"], answer: profile.contact },
-        { keys: ["company", "innovators", "business", "service"], answer: profile.company },
-        { keys: ["who is", "who's", "about him", "tell me about takalani", "bio"], answer: `${profile.name} is ${profile.role}. ${profile.education}` },
-        { keys: ["hello", "hi", "hey"], answer: `Hi! I'm a small assistant that can answer questions about ${profile.name} — his studies, skills, projects, or how to contact him.` }
+      { keys: ['marine escape', 'cruise marketplace', 'cruise'], answer: companyInfo.projects[3] },
+      { keys: ['tshakhuma', 'community connect'], answer: companyInfo.projects[2] },
+      { keys: ['swivel water', 'water project'], answer: companyInfo.projects[4] },
+      { keys: ['project', 'our work', 'built', 'portfolio', 'show me'], answer: 'Here are selected projects:\n• ' + companyInfo.projects.join('\n• ') },
+      { keys: ['service', 'offer', 'what do you do'], answer: companyInfo.services },
+      { keys: ['cybersecurity', 'security'], answer: 'Security-conscious development is part of our approach. We consider areas such as safer data handling, access control and secure design principles. Specialist security assessments should be discussed according to the project requirements.' },
+      { keys: ['approach', 'process', 'how do you work'], answer: companyInfo.approach },
+      { keys: ['founder', 'takalani', 'who started'], answer: companyInfo.founder },
+      { keys: ['about', 'who are you', 'company', 'matodzi digital solutions', 'tagline'], answer: companyInfo.overview + '\n\n' + companyInfo.tagline },
+      { keys: ['contact', 'email', 'reach', 'whatsapp', 'github', 'phone', 'quote', 'enquiry'], answer: companyInfo.contact }
     ];
 
     function getAnswer(question) {
-        const q = question.toLowerCase();
-        for (const rule of rules) {
-            if (rule.keys.some(k => q.includes(k))) return rule.answer;
-        }
-        return `I'm not sure about that, but I can tell you about ${profile.name}'s studies, skills, projects, or contact info — try asking one of those!`;
+      const q = question.toLowerCase().trim();
+      // Greetings use word boundaries so "hi" does not match inside words like "this" or "which".
+      const greetingPattern = /(?:^|[^\p{L}\p{N}])(?:hello|hi|hey|good morning|good afternoon|good evening)(?=$|[^\p{L}\p{N}])/iu;
+      if (greetingPattern.test(q)) {
+        return 'Hello and welcome to Matodzi Digital Solutions! I can help with our services, projects, development approach or contact details. What would you like to explore?';
+      }
+      for (const rule of rules) if (rule.keys.some(key => q.includes(key))) return rule.answer;
+      return 'Thanks for your question. I can currently help with information about Matodzi Digital Solutions, our services, projects, development approach and contact details. For a specific project enquiry, please use the contact section.';
     }
 
     const chatToggle = document.getElementById('chat-toggle');
@@ -504,42 +548,93 @@
     const chatClose = document.getElementById('chat-close');
     const chatMessages = document.getElementById('chat-messages');
     const chatInput = document.getElementById('chat-input');
-    const chatSend = document.getElementById('chat-send');
 
-    function addMessage(text, sender) {
-        const msg = document.createElement('div');
-        msg.className = `chat-msg ${sender}`;
-        const bubble = document.createElement('span');
-        bubble.className = 'bubble';
-        bubble.innerText = text;
-        msg.appendChild(bubble);
-        chatMessages.appendChild(msg);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
+    function addMessage(message, sender) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'chat-msg ' + sender;
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      bubble.textContent = message;
+      wrapper.appendChild(bubble);
+      chatMessages.appendChild(wrapper);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
     function handleQuestion(question) {
-        if (!question.trim()) return;
-        addMessage(question, 'user');
-        chatInput.value = '';
-        setTimeout(() => addMessage(getAnswer(question), 'bot'), 300);
+      const cleanQuestion = question.trim();
+      if (!cleanQuestion) return;
+      addMessage(cleanQuestion, 'user');
+      chatInput.value = '';
+      window.setTimeout(() => addMessage(getAnswer(cleanQuestion), 'bot'), 220);
     }
 
-    chatToggle.addEventListener('click', () => {
-        chatWindow.classList.toggle('open');
-        if (chatWindow.classList.contains('open') && chatMessages.children.length === 0) {
-            addMessage(`Hi, I'm ${profile.name}'s portfolio assistant. Ask me about his studies, skills, projects, or how to get in touch.`, 'bot');
-        }
+    function openChat() {
+      chatWindow.classList.add('open');
+      chatToggle.setAttribute('aria-expanded', 'true');
+      if (!chatMessages.children.length) addMessage('Welcome to Matodzi Digital Solutions. I can help you explore our services, selected projects and how to start a project enquiry.', 'bot');
+      chatInput.focus();
+    }
+    function closeChat() { chatWindow.classList.remove('open'); chatToggle.setAttribute('aria-expanded', 'false'); }
+
+    chatToggle.addEventListener('click', () => chatWindow.classList.contains('open') ? closeChat() : openChat());
+    chatClose.addEventListener('click', closeChat);
+    document.getElementById('chat-send').addEventListener('click', () => handleQuestion(chatInput.value));
+    chatInput.addEventListener('keydown', event => { if (event.key === 'Enter') handleQuestion(chatInput.value); });
+    document.querySelectorAll('.chat-suggestion').forEach(button => button.addEventListener('click', () => handleQuestion(button.dataset.q)));
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
     });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open'); menuToggle.setAttribute('aria-expanded', 'false'); menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    }));
+    const themeToggle = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('mi-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') root.dataset.theme = savedTheme;
 
-    chatClose.addEventListener('click', () => chatWindow.classList.remove('open'));
-
-    chatSend.addEventListener('click', () => handleQuestion(chatInput.value));
-    chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleQuestion(chatInput.value); });
-
-    document.querySelectorAll('.chat-suggestion-btn').forEach(btn => {
-        btn.addEventListener('click', () => handleQuestion(btn.dataset.q));
+    function updateThemeControl() {
+      const isLight = root.dataset.theme === 'light';
+      themeToggle.innerHTML = isLight ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+      const label = isLight ? 'Switch to dark mode' : 'Switch to light mode';
+      themeToggle.setAttribute('aria-label', label);
+      themeToggle.setAttribute('title', label);
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', isLight ? '#f5f9fb' : '#071321');
+    }
+    themeToggle.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      localStorage.setItem('mi-theme', root.dataset.theme);
+      updateThemeControl();
     });
-</script>
+    updateThemeControl();
 
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Keep the mobile app-style bottom navigation in sync with the section being viewed.
+    const mobileNavItems = Array.from(document.querySelectorAll('.mobile-nav-item'));
+    function setActiveMobileNav(hash) {
+      mobileNavItems.forEach(item => {
+        const active = item.getAttribute('href') === hash;
+        item.classList.toggle('active', active);
+        if (active) item.setAttribute('aria-current', 'page');
+        else item.removeAttribute('aria-current');
+      });
+    }
+    mobileNavItems.forEach(item => item.addEventListener('click', () => setActiveMobileNav(item.getAttribute('href'))));
+    if ('IntersectionObserver' in window) {
+      const mobileNavObserver = new IntersectionObserver(entries => {
+        const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveMobileNav('#' + visible.target.id);
+      }, { rootMargin: '-20% 0px -55% 0px', threshold: [0, .15, .35, .6] });
+      mobileNavItems.forEach(item => {
+        const section = document.querySelector(item.getAttribute('href'));
+        if (section) mobileNavObserver.observe(section);
+      });
+    }
+  </script>
 </body>
 </html>
